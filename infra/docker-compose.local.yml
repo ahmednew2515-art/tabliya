@@ -1,0 +1,44 @@
+# The shop's computer: everything on the local network, no internet needed after the first build.
+name: tabliya
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tabliya
+      POSTGRES_PASSWORD: tabliya
+      POSTGRES_DB: tabliya
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U tabliya]
+      interval: 5s
+      retries: 20
+  api:
+    build: { context: .., dockerfile: infra/Dockerfile.api }
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://tabliya:tabliya@db:5432/tabliya
+      TABLIYA_MODE: local
+      JWT_SECRET: ${JWT_SECRET:-}
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      DEMO_MODE: ${DEMO_MODE:-false}
+    ports: ['4000:4000']
+    volumes: [apidata:/data]
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.web
+      args: { APP: 'web-${DESIGN:-baladi}' }
+    image: tabliya-web-${DESIGN:-baladi}
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      # Empty API_URL: each browser calls port 4000 on the same host it opened.
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-}
+    ports: ['3000:3000']
+volumes:
+  db:
+  apidata:

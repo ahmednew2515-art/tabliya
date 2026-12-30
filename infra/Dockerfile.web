@@ -1,0 +1,29 @@
+# One image per design: docker build -f infra/Dockerfile.web --build-arg APP=web-baladi .
+ARG BASE_IMAGE=node:22-bookworm-slim
+
+FROM ${BASE_IMAGE} AS build
+ARG APP=web-baladi
+RUN npm install -g pnpm@10.28.0
+ENV NEXT_TELEMETRY_DISABLED=1 NEXT_OUTPUT=standalone
+WORKDIR /app
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json turbo.json ./
+COPY apps/${APP}/package.json apps/${APP}/
+COPY packages/contracts/package.json packages/contracts/
+COPY packages/api-client/package.json packages/api-client/
+RUN pnpm install --frozen-lockfile --filter @tabliya/${APP}...
+COPY packages/config packages/config
+COPY apps/${APP} apps/${APP}
+COPY packages/contracts packages/contracts
+COPY packages/api-client packages/api-client
+RUN pnpm --filter @tabliya/contracts build && pnpm --filter @tabliya/${APP} build
+
+FROM ${BASE_IMAGE}
+ARG APP=web-baladi
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 APP=${APP}
+WORKDIR /app
+COPY --from=build /app/apps/${APP}/.next/standalone ./
+COPY --from=build /app/apps/${APP}/.next/static apps/${APP}/.next/static
+COPY --from=build /app/apps/${APP}/public apps/${APP}/public
+USER node
+EXPOSE 3000
+CMD ["sh", "-c", "exec node apps/$APP/server.js"]

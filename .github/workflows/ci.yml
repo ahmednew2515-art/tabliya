@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: tabliya, POSTGRES_PASSWORD: tabliya, POSTGRES_DB: tabliya_test }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U tabliya" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm exec eslint apps packages e2e
+      - run: pnpm test
+
+  e2e:
+    needs: check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: tabliya, POSTGRES_PASSWORD: tabliya, POSTGRES_DB: tabliya_e2e }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U tabliya" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @tabliya/e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @tabliya/e2e e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: e2e-results, path: e2e/test-results }

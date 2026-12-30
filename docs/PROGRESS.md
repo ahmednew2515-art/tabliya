@@ -9,8 +9,8 @@
 | 5. e2e: dine-in + delivery journeys, screenshots (baladi) | ✅ |
 | 6. web-layali (same journeys + screenshots) | ✅ |
 | 7. web-saree3 + self-order kiosk (journeys + screenshots) | ✅ |
-| 8. Local mode | — |
-| 9. Deploy files + CI | — |
+| 8. Local mode (Docker, verified with a full order over the network address) | ✅ |
+| 9. CI workflow ✅ (not yet run on GitHub) · cloud deploy: waiting for decisions | ⏳ |
 
 ## Continue from here
 ```bash
