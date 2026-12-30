@@ -1,0 +1,10 @@
+{
+  "name": "@tabliya/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "lint": "eslint src", "build": "tsc --noEmit", "test": "vitest run" },
+  "dependencies": { "@tabliya/contracts": "workspace:*", "socket.io-client": "^4.8.1", "qrcode": "^1.5.4" },
+  "peerDependencies": { "react": "^19.0.0" },
+  "devDependencies": { "@types/react": "^19.1.0", "@types/qrcode": "^1.5.5", "react": "^19.1.0", "typescript": "~5.9.3", "vitest": "^3.2.0", "eslint": "^9.30.0" }
+}
