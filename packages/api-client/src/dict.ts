@@ -73,6 +73,7 @@ export const DICT = {
   address: ['العنوان بالتفصيل', 'Full address'],
   zone: ['المنطقة', 'Area'],
   chooseZone: ['اختار منطقتك', 'Choose your area'],
+  belowMin: ['فاضل {n} على أقل طلب للمنطقة دي', '{n} more to reach the minimum for this area'],
   checkout: ['كمّل الطلب', 'Checkout'],
   placeOrder: ['اطلب دلوقتي', 'Place order'],
   trackOrder: ['تابع الطلب', 'Track order'],

@@ -53,7 +53,7 @@ function Floor() {
         <div className="tables">
           {f.tables.data.map((x) => (
             <button key={x.id} className={`table-tile${tone(x)}`} data-testid={`table-${x.label}`} onClick={() => setOpenId(x.id)}>
-              <b>{x.label}</b>
+              <b className={x.label.length > 3 ? 'long' : undefined}>{x.label}</b>
               <span>{x.session ? money(x.session.total - x.session.paid) : t('free')}</span>
               {x.waiterName && <span className="muted">{x.waiterName}</span>}
             </button>

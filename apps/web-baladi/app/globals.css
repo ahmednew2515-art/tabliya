@@ -197,3 +197,13 @@ table.data td, table.data th { padding: 6px; border-bottom: 1px solid var(--line
 fieldset { min-width: 0; margin: 0; }
 details > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--muted); }
 details > div { padding-top: 8px; }
+
+.charts > .card { align-content: start; }
+.table-tile { overflow: hidden; }
+.table-tile b.long { font-size: 1rem; max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; }
+@media (max-width: 560px) {
+  .staff-bar { gap: 6px; padding-inline: 10px; }
+  .staff-bar > .icon-btn:not(.bell), .staff-bar .chip { padding-inline: 10px; font-size: .85rem; }
+  .staff-nav { gap: 2px; padding-inline: 6px; }
+  .staff-nav a { flex: 1 0 auto; justify-content: center; padding-inline: 10px; font-size: .9rem; }
+}

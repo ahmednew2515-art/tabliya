@@ -102,7 +102,7 @@ export class TrackController {
   async cancel(@Who() t: Tracker) {
     const o = await this.orders.row(t.rid, t.orderId);
     if (o.status !== 'PENDING') throw conflict('too_late', 'الطلب اتقبل، كلّم المطعم', 'Already accepted, call the restaurant');
-    return this.orders.transition(t.rid, t.orderId, 'CANCELLED', { id: null, name: o.customer?.name ?? 'الزبون' }, 'الزبون لغى الطلب');
+    return this.orders.transition(t.rid, t.orderId, 'CANCELLED', { id: null, name: o.contactName ?? 'الزبون' }, 'الزبون لغى الطلب');
   }
   @Post('rating')
   rating(@Who() t: Tracker, @Body(zod(ratingInput)) body: z.output<typeof ratingInput>) {

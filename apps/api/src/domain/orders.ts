@@ -117,7 +117,7 @@ export class OrdersService {
   async create(n: NewOrder): Promise<{ order: OrderView; created: boolean }> {
     const replay = async (o: OrderRow) => {
       const sameOwner =
-        (!n.sessionId || o.sessionId === n.sessionId) && (!n.customer || o.customer?.phone === n.customer.phone) && o.source === n.source;
+        (!n.sessionId || o.sessionId === n.sessionId) && (!n.customer || o.contactPhone === n.customer.phone) && o.source === n.source;
       if (!sameOwner) throw conflict('duplicate', 'الطلب ده اتبعت قبل كده', 'This request key was already used');
       return { order: (await this.views([o]))[0]!, created: false };
     };
@@ -161,7 +161,7 @@ export class OrdersService {
         const order = await tx.order.create({
           data: {
             restaurantId: n.rid, branchId: branch.id, number: r.orderSeq, type: n.type, source: n.source,
-            tableId: n.tableId, sessionId: session?.id, customerId: customer?.id, zoneId: zone?.id,
+            tableId: n.tableId, sessionId: session?.id, customerId: customer?.id, contactName: n.customer?.name, contactPhone: n.customer?.phone, zoneId: zone?.id,
             address: n.type === 'DELIVERY' ? (n.address ?? n.customer?.address) : null, note: n.note ?? '',
             idempotencyKey: n.idempotencyKey, createdById: n.actor.id,
             serviceBps: r.serviceBps, vatBps: r.vatBps, couponId: coupon?.id,

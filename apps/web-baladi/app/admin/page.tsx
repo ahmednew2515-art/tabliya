@@ -163,7 +163,7 @@ function Reports() {
             <div className="kpi"><span>{t('refunds')}</span><strong>{money(r.refunds)}</strong></div>
             <div className="kpi"><span>{t('wasteCost')}</span><strong>{money(r.wasteCost)}</strong></div>
             <div className="kpi"><span>{t('ingredientCost')}</span><strong>{money(r.ingredientCost)}</strong></div>
-            <div className="kpi"><span>{t('shiftDiff')}</span><strong dir="ltr">{money(r.shiftDifference)}</strong></div>
+            <div className="kpi"><span>{t('shiftDiff')}</span><strong>{money(r.shiftDifference)}</strong></div>
           </div>
           <div className="charts">
             <div className="card stack"><h3>{t('salesByDay')}</h3>
@@ -173,7 +173,7 @@ function Reports() {
               <Columns format={(n) => String(n)} data={r.byHour.map((h) => ({ key: String(h.hour), label: `${h.hour}:00`, value: h.orders }))} />
             </div>
             <div className="card stack"><h3>{t('topItems')}</h3>
-              <Bars data={r.topItems.map((i) => ({ label: name(i as Named), value: i.qty, text: `×${i.qty} · ${money(i.sales)}` }))} />
+              <Bars data={r.topItems.map((i) => ({ label: name(i as Named), value: i.sales, text: `×${i.qty} · ${money(i.sales)}` }))} />
             </div>
             <div className="card stack"><h3>{t('byMethod')}</h3>
               <Bars data={r.byMethod.map((m) => ({ label: t(`m_${m.method}`), value: m.amount, text: money(m.amount) }))} />
@@ -181,7 +181,7 @@ function Reports() {
             <div className="card stack"><h3>{t('shifts')}</h3>
               {!shifts.data?.length ? <Empty /> : shifts.data.slice(0, 8).map((s) => (
                 <div key={s.id} className="line"><span className="grow">{s.userName}<span className="muted" style={{ display: 'block' }}>{date(s.openedAt)} {time(s.openedAt)}</span></span>
-                  <span dir="ltr">{s.difference === null ? money(s.expectedCash) : money(s.difference)}</span></div>
+                  <span style={{ textAlign: 'end' }}><span className="muted" style={{ display: 'block' }}>{t(s.difference === null ? 'expectedCash' : 'difference')}</span>{money(s.difference ?? s.expectedCash)}</span></div>
               ))}
             </div>
             <div className="card stack"><h3>{t('ratings')}</h3>

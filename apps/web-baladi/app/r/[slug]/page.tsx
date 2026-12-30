@@ -57,7 +57,7 @@ function Ordering({ slug }: { slug: string }) {
       <Sheet
         open={view === 'cart'} onClose={() => setView(null)} title={t('checkout')}
         footer={cart.count > 0 && (
-          <button className="btn primary big grow" data-testid="place-order" disabled={action.busy || o.missing.length > 0 || !quote.bill}
+          <button className="btn primary big grow" data-testid="place-order" disabled={action.busy || o.missing.length > 0 || o.shortOfMin > 0 || !quote.bill}
             onClick={async () => {
               const res = await action.run(() => o.place(), t('orderSent'));
               if (res) router.push(`/o/${res.order.id}`);
@@ -89,6 +89,7 @@ function Ordering({ slug }: { slug: string }) {
             )}
             <label className="field">{t('note')}<input value={form.note} onChange={(e) => setForm({ note: e.target.value })} /></label>
             <label className="field">{t('couponCode')}<input dir="ltr" value={form.couponCode} onChange={(e) => setForm({ couponCode: e.target.value.toUpperCase() })} /></label>
+            {o.shortOfMin > 0 && <p className="hint" data-testid="below-min">{t('belowMin', { n: money(o.shortOfMin) })}</p>}
             {quote.error && <p className="hint">{quote.error.text(lang)}</p>}
             {quote.bill && <BillRows bill={quote.bill} />}
           </>

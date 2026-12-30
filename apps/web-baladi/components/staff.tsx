@@ -33,9 +33,9 @@ function Header({ me, token, screen, path, logout }: { me: Me; token: string; sc
   const links = SCREENS.filter((s) => me.permissions.includes(s.needs));
   return (
     <>
-      <header className="topbar">
+      <header className="topbar staff-bar">
         <Logo />
-        <div className="title"><h1>{t(TITLES[path])} · {name(me.restaurant)}</h1><p className="muted">{me.name}</p></div>
+        <div className="title"><h1>{t(TITLES[path])}</h1><p className="muted">{name(me.restaurant)} · {me.name}</p></div>
         <Bell base="" token={token} screen={screen} push={push} />
         <LangButton />
         <button className="chip" onClick={logout}>{t('signOut')}</button>

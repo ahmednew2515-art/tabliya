@@ -139,6 +139,12 @@ describe('delivery: order to settlement', () => {
     const placed = await ok(api(ctx).post('/public/restaurants/lamma/orders', body));
     expect(placed.order.deliveryFee).toBe(zone.fee);
     expect(placed.order.service).toBe(0);
+    // A phone number is not proof of identity: another order on the same number keeps its own name and never reveals the stored one.
+    const other = await ok(api(ctx).post('/public/restaurants/lamma/orders', {
+      ...body, idempotencyKey: key(), customer: { ...body.customer, name: 'سارة' },
+    }));
+    expect(other.order.customerName).toBe('سارة');
+    expect(placed.order.customerName).toBe('أحمد');
     const customer = api(ctx, placed.token);
     const id = placed.order.id;
     await ok(cashier.post(`/orders/${id}/accept`));

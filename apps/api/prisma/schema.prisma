@@ -217,6 +217,9 @@ model Order {
   customer       Customer?           @relation(fields: [customerId], references: [id])
   zoneId         String?
   zone           DeliveryZone?       @relation(fields: [zoneId], references: [id])
+  // What was typed for this order. The Customer row is shared by phone and must not leak into another order.
+  contactName    String?
+  contactPhone   String?
   address        String?
   note           String              @default("")
   subtotal       Int

@@ -1,0 +1,11 @@
+{
+  "name": "@tabliya/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "e2e": "playwright test --trace off",
+    "screens": "SCREENSHOTS=1 playwright test screens --trace off",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": { "@playwright/test": "1.63.0", "@types/node": "^22.15.0", "typescript": "~5.9.3" }
+}

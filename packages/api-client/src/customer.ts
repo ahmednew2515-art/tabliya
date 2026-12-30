@@ -251,7 +251,10 @@ export function useOnlineOrder(slug: string, kiosk = false) {
     }
   }
 
-  return { menu, zones, cart, form, setForm: (patch: Partial<Checkout>) => setForm((f) => ({ ...f, ...patch })), zone, quote, missing, place };
+  // The server enforces this too; showing it early saves a rejected order.
+  const shortOfMin = form.type === 'DELIVERY' && zone ? Math.max(0, zone.minOrder - cart.subtotal) : 0;
+
+  return { menu, zones, cart, form, setForm: (patch: Partial<Checkout>) => setForm((f) => ({ ...f, ...patch })), zone, quote, missing, shortOfMin, place };
 }
 
 export function useTracking(orderId: string) {
