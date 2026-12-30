@@ -179,6 +179,49 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
 
+  apps/web-layali:
+    dependencies:
+      '@fontsource/reem-kufi':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@fontsource/tajawal':
+        specifier: ^5.2.0
+        version: 5.3.1
+      '@tabliya/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
+      '@tabliya/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      motion:
+        specifier: ^12.23.0
+        version: 12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next:
+        specifier: ^15.5.0
+        version: 15.5.31(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.63.0)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.1.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.1.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.8
+      '@types/react':
+        specifier: ^19.1.0
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: ^19.1.0
+        version: 19.3.0(@types/react@19.3.4)
+      eslint:
+        specifier: ^9.30.0
+        version: 9.39.5(jiti@2.7.0)
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
   e2e:
     devDependencies:
       '@playwright/test':
@@ -686,6 +729,12 @@ packages:
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1':
     resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
+
+  '@fontsource/reem-kufi@5.3.1':
+    resolution: {integrity: sha512-EdXjYnlahvy2GkxdfHJneQKvXB92ecdwRyRe4u+tATKH9pZKnfmYsOKb7eQhegxoVo6Dtgc+mxP8WgQZbD/wfw==}
+
+  '@fontsource/tajawal@5.3.1':
+    resolution: {integrity: sha512-xsjllR8xOSK9j0mM4XU9+bSwkaPrE6mOWhG/rsdmmsag3npuPfHV+4OLTQDG+5mx6btyg1CkR/dDO0Tpm8zZfA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3466,6 +3515,10 @@ snapshots:
   '@fontsource/alexandria@5.3.1': {}
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
+
+  '@fontsource/reem-kufi@5.3.1': {}
+
+  '@fontsource/tajawal@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
