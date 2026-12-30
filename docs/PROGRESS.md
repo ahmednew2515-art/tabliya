@@ -8,7 +8,7 @@
 | 4. packages/api-client + web-baladi (all role screens) | ✅ |
 | 5. e2e: dine-in + delivery journeys, screenshots (baladi) | ✅ |
 | 6. web-layali (same journeys + screenshots) | ✅ |
-| 7. web-saree3 + self-order kiosk | ⏳ next |
+| 7. web-saree3 + self-order kiosk (journeys + screenshots) | ✅ |
 | 8. Local mode | — |
 | 9. Deploy files + CI | — |
 
