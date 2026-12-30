@@ -1,0 +1,2 @@
+{ "name": "طبلية · بلدي", "short_name": "طبلية", "start_url": "/", "display": "standalone", "background_color": "#FBF3E4", "theme_color": "#163C32", "dir": "rtl", "lang": "ar",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

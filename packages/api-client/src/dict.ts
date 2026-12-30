@@ -228,6 +228,7 @@ export const DICT = {
   topItems: ['الأكتر مبيعًا', 'Top sellers'],
   byMethod: ['طرق الدفع', 'Payment methods'],
   byHour: ['زحمة اليوم بالساعة', 'Busy hours'],
+  tableView: ['الأرقام في جدول', 'Show as table'],
   ratings: ['آراء الزباين', 'Ratings'],
   shifts: ['الورديات', 'Shifts'],
   nameAr: ['الاسم بالعربي', 'Arabic name'],

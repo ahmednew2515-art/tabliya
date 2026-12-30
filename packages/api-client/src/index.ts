@@ -15,3 +15,4 @@ export * from './reports';
 export * from './sound';
 export * from './staff';
 export * from './toast';
+export * from './audit';
