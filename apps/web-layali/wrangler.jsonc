@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tabliya-layali",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Change these if the API or the workers.dev subdomain changes.
+  "vars": {
+    "API_URL": "https://tabliya-api.onrender.com",
+    "PUBLIC_WEB_URL": "https://tabliya-layali.adhkari-app.workers.dev"
+  }
+}

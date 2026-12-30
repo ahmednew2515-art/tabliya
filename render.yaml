@@ -1,0 +1,26 @@
+# Render Blueprint: the API. The database lives on Neon; paste its connection string when Render asks.
+services:
+  - type: web
+    name: tabliya-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./infra/Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TABLIYA_MODE
+        value: cloud
+      - key: TRUST_PROXY
+        value: '1'
+      - key: CORS_ORIGINS
+        value: https://tabliya-baladi.adhkari-app.workers.dev,https://tabliya-layali.adhkari-app.workers.dev,https://tabliya-saree3.adhkari-app.workers.dev
+      # Demo data with published passwords. Set both to "false" before real restaurants use it.
+      - key: SEED_DEMO
+        value: 'true'
+      - key: DEMO_MODE
+        value: 'true'

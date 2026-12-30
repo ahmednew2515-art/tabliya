@@ -6,3 +6,5 @@
 **/playwright-report
 .git
 **/.env
+**/.open-next
+**/.wrangler

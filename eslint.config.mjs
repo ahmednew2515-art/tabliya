@@ -4,7 +4,7 @@ import hooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.next/**', '**/node_modules/**', '**/next-env.d.ts', '**/public/**', '**/playwright-report/**'] },
+  { ignores: ['**/dist/**', '**/.next/**', '**/.open-next/**', '**/.wrangler/**', '**/node_modules/**', '**/next-env.d.ts', '**/public/**', '**/playwright-report/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
