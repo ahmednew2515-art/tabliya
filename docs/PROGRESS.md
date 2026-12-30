@@ -10,7 +10,7 @@
 | 6. web-layali (same journeys + screenshots) | ✅ |
 | 7. web-saree3 + self-order kiosk (journeys + screenshots) | ✅ |
 | 8. Local mode (Docker, verified with a full order over the network address) | ✅ |
-| 9. CI workflow ✅ (not yet run on GitHub) · cloud deploy: waiting for decisions | ⏳ |
+| 9. CI (green on GitHub) · web apps on Cloudflare ✅ · API on Render + Neon: waiting for the owner's accounts (docs/DEPLOY.md) | ⏳ |
 
 ## Continue from here
 ```bash
