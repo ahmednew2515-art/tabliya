@@ -31,7 +31,6 @@ export function usePush(path: string, token: string | null | undefined) {
         if (sub && Notification.permission === 'granted') await send(sub);
       });
     }, () => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, path]);
 
   async function send(sub: PushSubscription) {

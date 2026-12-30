@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  computeBill, lineTotal, splitEvenly, splitProportionally, uid, type AssistantInput, type AssistantReply, type Bill, type CallType, type Cart,
+  lineTotal, splitEvenly, splitProportionally, uid, type AssistantInput, type AssistantReply, type Bill, type CallType, type Cart,
   type LineInput, type Menu, type MenuItem, type OrderView, type PlacedOrder, type SessionView, type TableJoin, type Zone,
 } from '@tabliya/contracts';
 import { ApiError, request, store } from './http';
@@ -29,7 +29,7 @@ export function useItemOptions(item: MenuItem | null) {
       .flatMap((g) => g.modifiers.find((m) => m.available)?.id ?? []) ?? []);
     setQty(1);
     setNote('');
-  }, [item?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [item?.id]);
   return {
     selected, qty, note, setNote,
     setQty: (n: number) => setQty(Math.min(50, Math.max(1, n))),
@@ -215,7 +215,7 @@ export function useOnlineOrder(slug: string, kiosk = false) {
       }).then((bill) => setQuote({ bill }), (error) => setQuote({ error }));
     }, 300);
     return () => clearTimeout(timer);
-  }, [payload, cart.count]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [payload, cart.count]);
 
   const zone = zones.data?.find((z) => z.id === form.zoneId);
   const phoneOk = /^\+?\d{8,15}$/.test(form.phone.trim());
