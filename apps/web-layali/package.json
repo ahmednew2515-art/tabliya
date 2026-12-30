@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint app components",
     "cf:build": "opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:deploy:inline": "opennextjs-cloudflare build && node ../../infra/cloudflare/inline-assets.mjs && wrangler deploy -c wrangler.inline.jsonc"
   },
   "dependencies": {
     "@fontsource/reem-kufi": "^5.2.0",
